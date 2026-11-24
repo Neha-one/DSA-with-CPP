@@ -1,9 +1,60 @@
 #include <iostream>
 #include <vector>
+#include <array>
 #include <set>
 #include <algorithm>
 #include <string>
 using namespace std;
+
+void bubbleSort(int numbessss[], int n)
+{
+  for (int i = 0; i < n - 1; i++)
+  {
+    bool isSwapped = false;
+    for (int j = 0; j < n - 1 - i; j++)
+    {
+      if (numbessss[j] > numbessss[j + 1])
+      {
+        swap(numbessss[j], numbessss[j + 1]);
+        isSwapped = true;
+      }
+    }
+    if (isSwapped == false)
+    {
+      break;
+    }
+  }
+}
+void selectionSort(int numbessss[], int n)
+{
+  for (int i = 0; i < n; i++)
+  {
+    int minIdx = i;
+    for (int j = i + 1; j < n; j++)
+    {
+      if (numbessss[minIdx] > numbessss[j])
+      {
+        minIdx = j;
+      }
+    }
+    swap(numbessss[minIdx], numbessss[i]);
+  }
+};
+void insertionSort(int neha[], int n)
+{
+  for (int i = 1; i < n; i++)
+  {
+    int j = i - 1;
+    int key = neha[i];
+    while (j >= 0 && neha[j] > key)
+    {
+      neha[j + 1] = neha[j];
+      j--;
+    }
+    neha[j + 1] = key;
+  }
+};
+
 void NumOfSeven(int arr[][3])
 {
   int count = 0;
@@ -233,6 +284,78 @@ int main()
   int a = 5;
   int *ptr = &a;
   int **pptr = &ptr;
-  cout << *pptr << "=" << ptr << "=" << &a << " ";
+  // cout << *pptr << "=" << ptr << "=" << &a << " ";
+
+  // bubble sort
+  int numbessss[] = {4, 2, 63, 6, 2, 90, 11};
+  // bubbleSort(numbessss, 7);
+  // selectionSort(numbessss, 7);
+  // insertionSort(numbessss, 7);
+  // for (int i = 0; i < 7; i++)
+  // {
+  //   cout << numbessss[i] << " ";
+  // }
+
+  // array<int, 4> abc = {1, 2, 3, 4};
+  // cout << abc.size();
+  // cout << abc.at(2);
+  // cout << abc.front();
+  // cout << abc.back();
+  // cout << abc.empty();
+
+  // int sum1[] = {1, 2, 3};
+  // int sum2[] = {5, 6};
+  // int n = 3;
+  // int m = 2;
+  // int i = n - 1;
+  // int j = m - 1;
+  // int sum = 0;
+  // int carry = 0;
+  // vector<int> answe;
+  // while (i >= 0 && j >= 0)
+  // {
+  //   sum = sum1[i] + sum2[j] + carry;
+  //   int digit = sum % 10;
+  //   answe.push_back(digit);
+  //   carry = sum / 10;
+  //   i--;
+  //   j--;
+  // }
+  // while (j >= 0)
+  // {
+  //   sum = sum2[j] + carry;
+  //   int digit = sum % 10;
+  //   answe.push_back(digit);
+  //   carry = sum / 10;
+  //   j--;
+  // }
+  // while (i >= 0)
+  // {
+  //   sum = sum1[i] + carry;
+  //   int digit = sum % 10;
+  //   answe.push_back(digit);
+  //   carry = sum / 10;
+  //   i--;
+  // }
+  // if(carry>0){
+  //   answe.push_back(carry);
+  // }
+  // reverse(answe.begin(), answe.end());
+  // for (int i = 0; i < answe.size(); i++)
+  // {
+  //   cout << answe[i] << " ";
+  // }
+
+  int n = 5;
+  int count = 0;
+  while (n > 0)
+  {
+    if (n & 1)
+    {
+      count++;
+    }
+    n = n >> 1;
+  }
+  cout << count;
   return 0;
 }

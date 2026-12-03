@@ -1,0 +1,90 @@
+#include <iostream>
+#include <vector>
+#include <queue>
+using namespace std;
+class Node
+{
+public:
+  int data;
+  Node *left;
+  Node *right;
+  Node(int val)
+  {
+    data = val;
+    left = right = NULL;
+  }
+};
+static int idx = -1;
+Node *buildTree(vector<int> nodes)
+{
+  idx++;
+  if (nodes[idx] == -1)
+  {
+    return NULL;
+  }
+  Node *currNode = new Node(nodes[idx]);
+  currNode->left = buildTree(nodes);
+  currNode->right = buildTree(nodes);
+  return currNode;
+}
+// -------------approach - 01-----------
+void HeightUsingLevelOrder(Node *root)
+{
+  if (root == NULL)
+  {
+    return;
+  }
+  queue<Node *> Q;
+  Q.push(root);
+  Q.push(NULL);
+  int height = 0;
+  while (!Q.empty())
+  {
+    Node *currNode = Q.front();
+    Q.pop();
+
+    if (currNode == NULL)
+    {
+      height++;
+      if (Q.empty())
+      {
+        cout << height;
+        break;
+      }
+      Q.push(NULL);
+    }
+    else
+    {
+      if (currNode->left != NULL)
+      {
+        Q.push(currNode->left);
+      }
+      if (currNode->right != NULL)
+      {
+        Q.push(currNode->right);
+      }
+    }
+  }
+};
+// -------------approach - 02-----------
+int height(Node *root)
+{
+  if (root == NULL)
+  {
+    return 0;
+  }
+  int leftHeight = height(root->left);
+  int rightHeight = height(root->right);
+
+  int currHeight = max(leftHeight, rightHeight) + 1;
+  return currHeight;
+};
+int main()
+{
+  vector<int> nodes = {
+      1, 2, 4, -1, -1, 5, -1, 6, -1, 7, -1, -1, 3, -1, -1};
+  Node *root = buildTree(nodes);
+  // HeightUsingLevelOrder(root);
+  cout << height(root);
+  return 0;
+}

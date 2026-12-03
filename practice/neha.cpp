@@ -1,6 +1,7 @@
 #include <iostream>
 #include <vector>
 #include <string>
+#include <algorithm>
 using namespace std;
 string dayOfTheWeek(int day, int month, int year)
 {
@@ -38,7 +39,8 @@ string dayOfTheWeek(int day, int month, int year)
       {
         total_days += 29;
       }
-      else{
+      else
+      {
         total_days += 28;
       }
     }
@@ -51,6 +53,15 @@ string dayOfTheWeek(int day, int month, int year)
   int total_odd_days = (odd_days_of_year + odd_days_of_months) % 7;
   return days[total_odd_days];
 }
+string reverseStr(string s, int k)
+{
+  int i = 0;
+  for (int i = 0; i < s.length(); i += 2 * k)
+  {
+    reverse(s.begin() + i, s.begin() + i + k);
+  }
+  return s;
+}
 int main()
 {
   dayOfTheWeek(18, 7, 2019);
@@ -58,6 +69,22 @@ int main()
   int day = stoi(date.substr(8, 2));   // 9
   int month = stoi(date.substr(5, 2)); // 12
   int year = stoi(date.substr(0, 4));  // 12
-  cout << day << " " << month << " " << year;
+  // cout << day << " " << month << " " << year;
+  string name = "daabcbaabcbc";
+  int n = name.length();
+  string str = "abc";
+  int strLen = str.length();
+  while (name.find(str) != string::npos)
+  {
+    int idx = name.find(str);
+    name = name.substr(0, idx) + name.substr(idx + strLen);
+  }
+  // cout << name;
+  string stral = "abcd";
+  int k = 4;
+  cout << reverseStr(stral, k);
+  // string j = "neha";
+  // j = j + "kumari";
+  // cout << j;
   return 0;
 }

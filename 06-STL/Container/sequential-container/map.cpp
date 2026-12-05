@@ -28,13 +28,16 @@ int main()
     cout << i.first << " " << i.second << endl;
   }
 
-  cout << "finding 3 is present or not: " << m.count(53) << endl;
+  cout << "finding 3 is present or not: " << m.count(3) << endl;
 
-  auto it = m.find(5);
-  for (auto i = it; i != m.end(); i++)
+  // auto it = m.find(5);
+  // for (auto i = it; i != m.end(); i++)
+  // {
+  //   cout << (*i).first << endl;
+  // }
+  for (auto it : m)
   {
-    cout << (*i).first << endl;
+    cout << it.first << "-" << it.second << endl;
   }
-
   return 0;
 }

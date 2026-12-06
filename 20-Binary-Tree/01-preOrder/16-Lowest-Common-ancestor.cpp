@@ -26,7 +26,21 @@ Node *buildTree(vector<int> nodes)
   currNode->right = buildTree(nodes);
   return currNode;
 };
+//-----------------approach 02--------------TC: O(n) , SC: O(1)-----------
+Node *lowestCommonAncestor2(Node *root, int p, int q)
+{
+  if (root == NULL)
+    return NULL;
+  if (root->data == p || root->data == q)
+    return root;
 
+  Node *leftLC = lowestCommonAncestor2(root->left, p, q);
+  Node *rightLC = lowestCommonAncestor2(root->right, p, q);
+
+  if (leftLC != NULL && rightLC != NULL)
+    return root;
+  return leftLC == NULL ? rightLC : leftLC;
+}
 bool RootToNodePath(Node *root, int p, vector<Node *> &path)
 {
   if (root == NULL)
@@ -71,7 +85,7 @@ int main()
       10, 20, 40, -1, -1, 50, -1, -1,
       30, 60, -1, -1, 70, -1, -1};
   Node *root = buildTree(nodes);
-  Node *result = lowestCommonAncestor(root, 20, 40);
-  cout << result->data << " ";
+  // cout << lowestCommonAncestor(root, 20, 40)->data<<endl;
+  cout << lowestCommonAncestor2(root, 20, 40)->data;
   return 0;
 }

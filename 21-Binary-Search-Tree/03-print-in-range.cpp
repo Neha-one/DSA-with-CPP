@@ -37,14 +37,6 @@ Node *buildBST(vector<int> &nodes)
 
   return root;
 }
-Node *IS(Node *root)
-{
-  while (root->left != NULL)
-  {
-    root = root->left;
-  }
-  return root;
-}
 void printInRange(Node *root, int start, int end)
 {
   if (root == NULL)
@@ -68,6 +60,6 @@ int main()
 {
   vector<int> nodes = {5, 1, 3, 4, 2, 7, 8};
   Node *root = buildBST(nodes);
-  printInRange(root, 2, 8);
+  printInRange(root, 6, 8);
   return 0;
 }

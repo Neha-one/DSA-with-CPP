@@ -14,30 +14,17 @@ public:
     left = right = NULL;
   }
 };
-Node *insert(Node *root, int val)
+
+Node *buildBST(vector<int> &nodes, int s, int e)
 {
-  if (root == NULL)
-    return new Node(val);
+  if (s > e)
+    return NULL;
+  int mid = s + (e - s) / 2;
+  Node *currNode = new Node(nodes[mid]);
 
-  if (val < root->data)
-    root->left = insert(root->left, val);
-  else
-    root->right = insert(root->right, val);
-
-  return root;
-}
-
-Node *buildBST(vector<int> &nodes, int n)
-{
-  Node *root = new Node(nodes[n / 2]);
-
-  for (int i = 0; i < nodes.size(); i++)
-  {
-    if (i == n / 2)
-      continue;
-    root = insert(root, nodes[i]);
-  }
-  return root;
+  currNode->left = buildBST(nodes, s, mid - 1);
+  currNode->right = buildBST(nodes, mid + 1, e);
+  return currNode;
 }
 void traverse(Node *root)
 {
@@ -50,8 +37,7 @@ void traverse(Node *root)
 int main()
 {
   vector<int> nodes = {1, 2, 3, 4, 5, 6, 7, 8, 9};
-  int n = nodes.size();
-  Node *root = buildBST(nodes, n);
+  Node *root = buildBST(nodes, 0, nodes.size() - 1);
   traverse(root);
   return 0;
 }

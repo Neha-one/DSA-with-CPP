@@ -82,9 +82,17 @@ int main()
   // cout << name;
   string stral = "abcd";
   int k = 4;
-  cout << reverseStr(stral, k);
+  // cout << reverseStr(stral, k);
   // string j = "neha";
   // j = j + "kumari";
   // cout << j;
+
+  int a = 10;
+  int *ptr = NULL;
+  // cout << ptr << " ";/
+  char ch = 'a';
+  cout << &ch;
+  cout << endl;
+  cout << (void *)&ch;
   return 0;
 }

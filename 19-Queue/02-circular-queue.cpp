@@ -34,6 +34,7 @@ public:
       cout << "queue is empty." << endl;
       return;
     }
+    
     front = (front + 1) % capacity;
     currSize--;
   }
@@ -53,7 +54,7 @@ public:
 };
 int main()
 {
-  Queue q(5);
+  Queue q(5); // giving it capacity of 5.
   q.push(1);
   q.push(2);
   q.push(3);

@@ -34,7 +34,8 @@ public:
     }
     return q1.front();
   }
-  bool empty(){
+  bool empty()
+  {
     return q1.empty();
   }
 };

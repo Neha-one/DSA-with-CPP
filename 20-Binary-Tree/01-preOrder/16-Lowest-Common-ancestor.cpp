@@ -41,6 +41,7 @@ Node *lowestCommonAncestor2(Node *root, int p, int q)
     return root;
   return leftLC == NULL ? rightLC : leftLC;
 }
+
 bool RootToNodePath(Node *root, int p, vector<Node *> &path)
 {
   if (root == NULL)

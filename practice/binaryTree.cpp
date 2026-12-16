@@ -55,7 +55,7 @@ bool pathSum(Node *root, int target, int sum)
     }
     sum -= root->left->data;
   }
-   if (root->right != NULL)
+  if (root->right != NULL)
   {
     sum += root->right->data;
     if (pathSum(root->right, target, sum))

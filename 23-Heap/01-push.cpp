@@ -35,8 +35,8 @@ public:
       maxIdx = right;
     }
     swap(v[i], v[maxIdx]);
-    if(maxIdx != i)
-    heapify(maxIdx);
+    if (maxIdx != i)
+      heapify(maxIdx);
   }
   void pop()
   {

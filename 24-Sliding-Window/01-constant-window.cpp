@@ -12,7 +12,7 @@ int maxSumOfWindow(vector<int> &arr, int k)
   int i = 0;
   int j = k - 1;
   int maxSum = sum;
-  while (j < n-1)
+  while (j < n - 1)
   {
     sum -= arr[i];
     i++;

@@ -1,29 +1,18 @@
 #include <iostream>
 #include <vector>
-#include <set>
+#include <unordered_map>
 using namespace std;
 void pairSum(vector<int> &arr, int target)
 {
-  set<int> num;
-  vector<int> ans;
+  unordered_map<int, int> m;
   for (int i = 0; i < arr.size(); i++)
   {
-    num.insert(arr[i]);
-  }
-  for (int i = 0; i < arr.size(); i++)
-  {
-    if (num.count(target - arr[i]))
+    int compliment = target - arr[i];
+    if (m.count(compliment))
     {
-      ans.push_back(arr[i]);
+      cout << "Indexes: (" << m[compliment] << "," << i << ")";
     }
-  }
-  if (ans.size() == 0)
-  {
-    cout << "not found";
-  }
-  for (int i = 0; i < ans.size(); i++)
-  {
-    cout << ans[i] << " ";
+    m[arr[i]] = i;
   }
 }
 int main()

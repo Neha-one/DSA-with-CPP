@@ -34,23 +34,7 @@ public:
     }
     temp->terminal = true;
   }
-  bool search(string word)
-  {
-    Node *temp = root;
-    for (int i = 0; i < word.length(); i++)
-    {
-      if (temp->children.count(word[i]) == 0)
-      {
-        return false;
-      }
-      else
-      {
-        temp = temp->children[word[i]];
-      }
-    }
-    return temp->terminal;
-  }
-  void prefixProblem(string word, vector<string> &res)
+  string prefixProblem(string word)
   {
     string ans = "";
     Node *temp = root;
@@ -60,8 +44,7 @@ public:
       temp = temp->children[word[i]];
       if (temp->children.size() == 1 || temp->terminal)
       {
-        res.push_back(ans);
-        return;
+        return ans;
       }
     }
   }
@@ -74,14 +57,9 @@ int main()
   {
     t.insert(words[i]);
   }
-  vector<string> res;
   for (int i = 0; i < words.size(); i++)
   {
-    t.prefixProblem(words[i], res);
-  }
-  for (int i = 0; i < res.size(); i++)
-  {
-    cout << res[i] << " ";
+    cout << t.prefixProblem(words[i]) << " ";
   }
   return 0;
 }

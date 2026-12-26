@@ -34,53 +34,41 @@ public:
     }
     temp->terminal = true;
   }
-  bool search(string word)
+  void Helper(Node *root, string &ans, string temp)
   {
-    Node *temp = root;
-    for (int i = 0; i < word.length(); i++)
+    for (pair<char, Node *> child : root->children)
     {
-      if (temp->children.count(word[i]) == 0)
+      temp += child.first;
+      if (child.second->terminal)
       {
-        return false;
+        if (temp.size() > ans.size() || (temp.size() == ans.size() && temp < ans))
+        {
+          ans = temp;
+        }
+        Helper(child.second, ans, temp);
       }
-      else
-      {
-        temp = temp->children[word[i]];
-      }
+      temp.pop_back();
     }
-    return temp->terminal;
   }
-  void longestDict(string word, string &ans)
+  string helper()
   {
-    Node *temp = root;
-    for (int i = 0; i < word.length(); i++)
-    {
-      if (temp->children.count(word[i]) == 0)
-        return;
-
-      temp = temp->children[word[i]];
-      if (temp->terminal == true)
-      {
-        ans += word[i];
-      }
-      else
-        return;
-    }
+    string ans = "";
+    Helper(root, ans, "");
+    return ans;
   }
 };
+string longestWord(vector<string> &words)
+{
+  Trie trie;
+  for (int i = 0; i < words.size(); i++)
+  {
+    trie.insert(words[i]);
+  }
+  return trie.helper();
+}
 int main()
 {
   vector<string> words = {"a", "banana", "app", "appl", "ap", "apply", "apple"};
-  Trie t;
-  for (int i = 0; i < words.size(); i++)
-  {
-    t.insert(words[i]);
-  }
-  string ans = "";
-  for (int i = 0; i < words.size(); i++)
-  {
-    t.longestDict(words[i], ans);
-  }
-  cout << ans;
+  cout << longestWord(words);
   return 0;
 }

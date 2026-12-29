@@ -33,8 +33,8 @@ public:
 };
 int main()
 {
-  //directed graph
   Graph graph(5);
+  cout << " directed graph" << endl;
   graph.addEdges(0, 1);
   graph.addEdges(1, 2);
   graph.addEdges(2, 3);

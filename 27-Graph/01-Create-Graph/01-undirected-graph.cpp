@@ -36,6 +36,7 @@ int main()
 {
   // undirected graph
   Graph graph(5);
+  cout<<" undirected graph"<<endl;
   graph.addEdges(0, 1);
   graph.addEdges(1, 2);
   graph.addEdges(1, 3);

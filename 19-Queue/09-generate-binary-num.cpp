@@ -14,6 +14,7 @@ void GenerateBN(int N, vector<string> &ans)
       int rem = x % 2;
       temp += to_string(rem);
       x /= 2;
+      
     }
     reverse(temp.begin(), temp.end());
     ans.push_back(temp);

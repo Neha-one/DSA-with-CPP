@@ -6,7 +6,8 @@ using namespace std;
 void GenerateBN(int N, vector<string> &ans)
 {
   for (int i = 1; i <= N; i++)
-  {
+  {     
+    
     string temp = "";
     int x = i;
     while (x > 0)
